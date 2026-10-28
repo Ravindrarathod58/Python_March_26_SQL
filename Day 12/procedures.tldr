@@ -405,9 +405,9 @@
 			"typeName": "shape"
 		},
 		{
-			"x": -105.72567418507994,
-			"y": -3255.2151914373617,
-			"z": 1.0308007186456485,
+			"x": 219.6402083238209,
+			"y": -2882.3866103838,
+			"z": 0.5977102164612033,
 			"meta": {},
 			"id": "camera:page:page",
 			"typeName": "camera"
@@ -416,9 +416,9 @@
 			"editingShapeId": null,
 			"croppingShapeId": null,
 			"selectedShapeIds": [
-				"shape:lqE2oG9K14v6iw_ddv6Bf"
+				"shape:BA6ob7H1xp65Im0G5Gv-E"
 			],
-			"hoveredShapeId": "shape:lqE2oG9K14v6iw_ddv6Bf",
+			"hoveredShapeId": "shape:BA6ob7H1xp65Im0G5Gv-E",
 			"erasingShapeIds": [],
 			"hintingShapeIds": [],
 			"focusedGroupId": null,
@@ -540,9 +540,7 @@
 		{
 			"followingUserId": null,
 			"opacityForNextShape": 1,
-			"stylesForNextShape": {
-				"tldraw:font": "serif"
-			},
+			"stylesForNextShape": {},
 			"brush": null,
 			"scribbles": [],
 			"cursor": {
@@ -556,7 +554,7 @@
 			"screenBounds": {
 				"x": 0,
 				"y": 0,
-				"w": 1221.5999755859375,
+				"w": 1239.2000732421875,
 				"h": 694.4000244140625
 			},
 			"insets": [
@@ -586,8 +584,8 @@
 			"typeName": "instance"
 		},
 		{
-			"x": 198.747178316845,
-			"y": 1567.4395052225132,
+			"x": 79.29141046322223,
+			"y": 1579.820127487722,
 			"rotation": 0,
 			"isLocked": false,
 			"opacity": 1,
