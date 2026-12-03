@@ -19,17 +19,17 @@
 			"com.tldraw.asset.bookmark": 2,
 			"com.tldraw.shape.group": 0,
 			"com.tldraw.shape.text": 4,
-			"com.tldraw.shape.bookmark": 2,
+			"com.tldraw.shape.bookmark": 4,
 			"com.tldraw.shape.draw": 5,
-			"com.tldraw.shape.geo": 12,
-			"com.tldraw.shape.note": 13,
+			"com.tldraw.shape.geo": 14,
+			"com.tldraw.shape.note": 15,
 			"com.tldraw.shape.line": 5,
 			"com.tldraw.shape.frame": 1,
 			"com.tldraw.shape.arrow": 8,
 			"com.tldraw.shape.highlight": 4,
 			"com.tldraw.shape.embed": 4,
-			"com.tldraw.shape.image": 5,
-			"com.tldraw.shape.video": 4,
+			"com.tldraw.shape.image": 7,
+			"com.tldraw.shape.video": 6,
 			"com.tldraw.binding.arrow": 1
 		}
 	},
@@ -405,9 +405,9 @@
 			"typeName": "shape"
 		},
 		{
-			"x": 219.6402083238209,
-			"y": -2882.3866103838,
-			"z": 0.5977102164612033,
+			"x": 3474.674913255504,
+			"y": 360.0686719729248,
+			"z": 0.15389473611158974,
 			"meta": {},
 			"id": "camera:page:page",
 			"typeName": "camera"
@@ -415,10 +415,8 @@
 		{
 			"editingShapeId": null,
 			"croppingShapeId": null,
-			"selectedShapeIds": [
-				"shape:BA6ob7H1xp65Im0G5Gv-E"
-			],
-			"hoveredShapeId": "shape:BA6ob7H1xp65Im0G5Gv-E",
+			"selectedShapeIds": [],
+			"hoveredShapeId": null,
 			"erasingShapeIds": [],
 			"hintingShapeIds": [],
 			"focusedGroupId": null,
@@ -554,7 +552,7 @@
 			"screenBounds": {
 				"x": 0,
 				"y": 0,
-				"w": 1239.2000732421875,
+				"w": 1245.5999755859375,
 				"h": 694.4000244140625
 			},
 			"insets": [
@@ -572,7 +570,7 @@
 			"isFocused": true,
 			"devicePixelRatio": 1.25,
 			"isCoarsePointer": false,
-			"isHoveringCanvas": true,
+			"isHoveringCanvas": null,
 			"openMenus": [],
 			"isChangingStyle": false,
 			"isReadonly": false,
