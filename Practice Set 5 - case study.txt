@@ -1,0 +1,369 @@
+==========================================================
+   DATABASE DESIGN CASE STUDIES
+==========================================================
+
+HOW TO USE THIS PRACTICE SET:
+Each case study gives you a real-world business scenario and then 
+walks you through the SAME 12-step process a database designer 
+follows in practice. Do NOT skip to writing CREATE TABLE statements 
+— work through Steps 1-5 on paper/text first (entities, attributes, 
+relationships, ER design, normalization) before touching SQL. This 
+is what makes it a "design" exercise and not just a coding exercise.
+
+THE 12 STEPS (applied to both case studies below):
+  Step 1  - Requirement Analysis
+  Step 2  - Identify Entities & Attributes
+  Step 3  - Identify Relationships & Cardinality
+  Step 4  - Draw/Describe the ER Diagram
+  Step 5  - Normalize the Design (up to 3NF)
+  Step 6  - Assign Primary Keys, Foreign Keys & Resolve M:N Relationships
+  Step 7  - Convert the ER Model into a Relational Schema
+  Step 8  - Write the DDL (CREATE TABLE statements with constraints)
+  Step 9  - Insert Sample Data
+  Step 10 - Write Business Queries (DML/Joins/Subqueries/Aggregates)
+  Step 11 - Create Views & Indexes for Common Reports
+  Step 12 - Add Procedures/Triggers to Enforce Business Rules
+
+
+==========================================================
+CASE STUDY 1: LIBRARY MANAGEMENT SYSTEM
+==========================================================
+
+--- SCENARIO ---
+A public library wants to computerize its book lending operations. 
+Currently everything is tracked on paper: which books exist, who 
+wrote them, who published them, which members are registered, which 
+books are currently issued to which members, when they are due back, 
+and how much fine is owed for late returns. The library also has 
+staff who process each issue and return at the front desk.
+
+--- FUNCTIONAL REQUIREMENTS GIVEN BY THE LIBRARY ---
+- Maintain a catalog of books (title, ISBN, genre, number of copies).
+- A book can have MULTIPLE authors, and an author can write MULTIPLE 
+  books.
+- Each book is linked to ONE publisher; a publisher publishes MANY 
+  books.
+- Maintain a list of registered members (name, phone, email, 
+  membership date).
+- Maintain a list of staff members who work at the front desk.
+- Track every issue/return transaction: which member borrowed which 
+  book, which staff member processed it, issue date, due date, 
+  return date, and any fine charged.
+- A member should not be able to borrow more copies of a book than 
+  are currently available.
+- Fine is charged at a fixed rate per day for every day a book is 
+  returned late.
+- The library wants reports on: currently overdue books, the most 
+  borrowed books, a given member's borrowing history, and total fine 
+  collected per month.
+
+--- STEP-BY-STEP TASKS ---
+
+STEP 1 — Requirement Analysis
+1.  Rewrite the scenario above as a clean bulleted list of 
+    functional requirements in your own words.
+2.  Identify which requirements describe DATA to be stored versus 
+    which describe BUSINESS RULES/CONSTRAINTS to be enforced. 
+    Separate them into two lists.
+
+STEP 2 — Identify Entities & Attributes
+3.  List all the entities (nouns) you can find in the scenario 
+    (e.g. Book, Author, Publisher, Member, Staff, Transaction...).
+4.  For each entity, list at least 4-5 relevant attributes 
+    (e.g. Book: book_id, title, isbn, genre, total_copies).
+5.  Identify which attribute(s) could serve as a natural candidate 
+    key for each entity, and decide whether a surrogate key 
+    (auto-increment ID) would be a better choice instead. Justify 
+    your choice for at least 2 entities.
+
+STEP 3 — Identify Relationships & Cardinality
+6.  Identify the relationship between Book and Author, and state its 
+    cardinality (1:1, 1:M, or M:N).
+7.  Identify the relationship between Book and Publisher, and state 
+    its cardinality.
+8.  Identify the relationship between Member and a borrowing 
+    Transaction, and state its cardinality.
+9.  Identify the relationship between Staff and a borrowing 
+    Transaction, and state its cardinality.
+10. Identify the relationship between Book and a borrowing 
+    Transaction, and state its cardinality.
+
+STEP 4 — Draw/Describe the ER Diagram
+11. Describe (in text, entity-by-entity) a complete ER diagram: for 
+    each entity list its attributes with the primary key underlined 
+    (mark with **), and for each relationship list the two entities 
+    involved, the cardinality, and which side holds the foreign key.
+12. Identify which relationship(s) will require a separate JUNCTION 
+    (bridge) table in the final design, and explain why.
+
+STEP 5 — Normalize the Design
+13. Check your Book entity for 1NF violations — could a book 
+    naively be stored with a "authors" column like 'J.K. Rowling, 
+    Someone Else'? Explain why that would break 1NF and how your 
+    Book-Author relationship (junction table) already avoids it.
+14. Check whether storing publisher_name and publisher_address 
+    directly inside the Book entity (instead of a separate 
+    Publisher entity) would cause a transitive dependency. Explain 
+    your answer with reference to 3NF.
+15. Confirm that your final entity list (Book, Author, Book_Author, 
+    Publisher, Member, Staff, Transaction) satisfies 3NF, and justify 
+    briefly for each table.
+
+STEP 6 — Keys & Resolving M:N Relationships
+16. Assign a PRIMARY KEY to every entity from Step 2.
+17. Design the junction table "book_authors" to resolve the M:N 
+    relationship between Book and Author, including its composite 
+    primary key and two foreign keys.
+18. List every FOREIGN KEY in your final design and which parent 
+    table/column it references.
+
+STEP 7 — Convert to Relational Schema
+19. Write out the final relational schema in standard notation, e.g.:
+    Books(book_id PK, title, isbn, genre, total_copies, publisher_id FK)
+    Do this for every table in your design.
+
+STEP 8 — DDL: Create the Tables
+20. Write the CREATE DATABASE and CREATE TABLE statements for 
+    "authors", "publishers", "books", "book_authors" (junction), 
+    "members", "staff", and "transactions", with appropriate 
+    PRIMARY KEY, FOREIGN KEY, NOT NULL, and UNIQUE constraints 
+    (e.g. isbn should be UNIQUE).
+21. Add a CHECK constraint ensuring total_copies in "books" is >= 0.
+22. Add a CHECK constraint (or application-level rule, noted as a 
+    comment) ensuring due_date is always after issue_date in 
+    "transactions".
+
+STEP 9 — Insert Sample Data
+23. Insert at least 5 authors, 3 publishers, 8 books (with a mix of 
+    single-author and multi-author books via "book_authors"), 6 
+    members, 3 staff, and 10 transactions (including some still 
+    outstanding/not yet returned, and at least 2 that are overdue).
+
+STEP 10 — Business Queries
+24. Retrieve all books along with their author name(s) and publisher 
+    name (JOIN across books, book_authors, authors, publishers).
+25. Retrieve all currently overdue books (return_date IS NULL AND 
+    due_date < CURDATE()), along with the member's name and contact 
+    info.
+26. Retrieve the top 5 most borrowed books of all time (JOIN + 
+    COUNT + GROUP BY + ORDER BY + LIMIT).
+27. Retrieve the complete borrowing history for a specific member 
+    (given a member_id), sorted by issue_date descending.
+28. Retrieve total fine collected per month across all transactions 
+    (GROUP BY month extracted from a fine-paid date).
+29. Retrieve all books that have NEVER been borrowed (LEFT JOIN + 
+    IS NULL, or NOT EXISTS).
+30. Retrieve all members who currently have 2 or more books issued 
+    and not yet returned (GROUP BY + HAVING).
+31. Retrieve each staff member's name along with the number of 
+    transactions they have processed (JOIN + COUNT + GROUP BY).
+32. Retrieve the average number of days it takes members to return a 
+    book (using DATEDIFF between issue_date and return_date).
+33. Retrieve all authors who have written books published by more 
+    than one publisher (multi-table JOIN + GROUP BY + HAVING).
+
+STEP 11 — Views & Indexes
+34. Create a view "vw_overdue_books" that always shows the current 
+    list of overdue books with member contact details.
+35. Create a view "vw_book_catalog" showing book title, all 
+    author names concatenated (GROUP_CONCAT), genre, and publisher 
+    name, for use by the front-desk search screen.
+36. Create an index on the isbn column of "books" to speed up 
+    lookups during checkout.
+37. Create a composite index on (member_id, return_date) in 
+    "transactions" to speed up the overdue-books query.
+
+STEP 12 — Procedures & Triggers for Business Rules
+38. Create a procedure "issue_book" that accepts member_id, book_id, 
+    and staff_id, checks (using IF) that a copy is available before 
+    inserting a new transaction row, and raises an error via SIGNAL 
+    otherwise.
+39. Create a procedure "return_book" that accepts a transaction_id, 
+    sets return_date to CURDATE(), and calculates and stores a fine 
+    if the return is late.
+40. Create a BEFORE INSERT trigger on "transactions" that prevents 
+    issuing a book if total available copies (total_copies minus 
+    currently-issued count) is already 0.
+41. Create an AFTER UPDATE trigger on "transactions" that, whenever 
+    return_date is set, logs the transaction into a 
+    "returns_history" audit table.
+
+
+==========================================================
+CASE STUDY 2: HOSPITAL OUTPATIENT MANAGEMENT SYSTEM
+==========================================================
+
+--- SCENARIO ---
+A multi-specialty outpatient clinic wants to move from a paper-based 
+appointment register to a database system. The clinic has several 
+departments (Cardiology, Orthopedics, Pediatrics, etc.), each staffed 
+by doctors. Patients register once and can book appointments with any 
+doctor. After a consultation, the doctor may prescribe one or more 
+medicines, and the visit generates a bill covering the consultation 
+fee and any additional charges.
+
+--- FUNCTIONAL REQUIREMENTS GIVEN BY THE CLINIC ---
+- Maintain a list of departments (name, floor/location).
+- Maintain a list of doctors, each belonging to ONE department, with 
+  a specialization and consultation fee.
+- Maintain a list of patients (name, date of birth, gender, phone, 
+  address).
+- Patients book APPOINTMENTS with a specific doctor on a specific 
+  date/time; an appointment has a status (Scheduled, Completed, 
+  Cancelled).
+- A completed appointment can result in ONE OR MORE prescribed 
+  medicines (a doctor may prescribe several medicines per visit, and 
+  the same medicine can be prescribed to many patients over time — 
+  this is a many-to-many relationship needing dosage/instructions 
+  per prescription).
+- Maintain a catalog of medicines (name, manufacturer, unit price).
+- Every completed appointment generates a BILL (consultation fee + 
+  any medicine charges), with a payment status.
+- The clinic wants reports on: doctor workload (appointments per 
+  doctor), most prescribed medicines, monthly revenue, and patients 
+  who have not shown up for scheduled appointments.
+
+--- STEP-BY-STEP TASKS ---
+
+STEP 1 — Requirement Analysis
+42. Rewrite the scenario above as a clean bulleted list of 
+    functional requirements in your own words.
+43. Separate the requirements into "data to store" versus "business 
+    rules to enforce" (e.g. "an appointment cannot be double-booked 
+    for the same doctor at the same time" is a rule, not raw data).
+
+STEP 2 — Identify Entities & Attributes
+44. List all entities you can identify (e.g. Department, Doctor, 
+    Patient, Appointment, Medicine, Prescription, Bill...).
+45. For each entity, list at least 4-5 relevant attributes.
+46. For the Patient entity specifically, decide whether phone number 
+    should be UNIQUE, and justify your decision considering that 
+    family members might share a phone.
+
+STEP 3 — Identify Relationships & Cardinality
+47. Identify the relationship between Department and Doctor, and 
+    state its cardinality.
+48. Identify the relationship between Doctor and Appointment, and 
+    state its cardinality.
+49. Identify the relationship between Patient and Appointment, and 
+    state its cardinality.
+50. Identify the relationship between Appointment and Medicine 
+    (via Prescription), and state its cardinality — explain why a 
+    direct M:N relationship needs its own entity here (Prescription) 
+    rather than a plain junction table, since it also stores 
+    dosage/instructions.
+51. Identify the relationship between Appointment and Bill, and 
+    state its cardinality.
+
+STEP 4 — Draw/Describe the ER Diagram
+52. Describe (in text, entity-by-entity) a complete ER diagram: for 
+    each entity list its attributes with the primary key marked, and 
+    for each relationship list the two entities, the cardinality, 
+    and which side holds the foreign key.
+53. Identify every place in this design where a WEAK entity or an 
+    associative entity (like Prescription) is required, and explain 
+    why.
+
+STEP 5 — Normalize the Design
+54. Check whether storing dept_name and dept_floor directly inside 
+    the Doctor entity (instead of referencing a separate Department 
+    entity) would violate 3NF. Explain your answer.
+55. Check whether storing medicine_name and unit_price directly 
+    inside the Prescription entity (instead of referencing a 
+    separate Medicine entity) would cause redundancy and update 
+    anomalies. Explain with an example.
+56. Confirm that your final entity list satisfies 3NF, and justify 
+    briefly for each table, paying special attention to the Bill 
+    entity (does total amount need to be stored, or can it always be 
+    derived? Discuss the trade-off).
+
+STEP 6 — Keys & Resolving M:N Relationships
+57. Assign a PRIMARY KEY to every entity from Step 2.
+58. Design the "prescriptions" table to resolve the M:N relationship 
+    between Appointment and Medicine, including its own primary key 
+    (or composite key) and two foreign keys, plus the extra 
+    dosage/instructions attributes.
+59. List every FOREIGN KEY in your final design and which parent 
+    table/column it references.
+
+STEP 7 — Convert to Relational Schema
+60. Write out the final relational schema in standard notation for 
+    every table (Departments, Doctors, Patients, Appointments, 
+    Medicines, Prescriptions, Bills).
+
+STEP 8 — DDL: Create the Tables
+61. Write the CREATE DATABASE and CREATE TABLE statements for 
+    "departments", "doctors", "patients", "appointments", 
+    "medicines", "prescriptions", and "bills", with appropriate 
+    PRIMARY KEY, FOREIGN KEY, NOT NULL, and CHECK constraints.
+62. Add a CHECK constraint ensuring consultation_fee and unit_price 
+    are both >= 0.
+63. Add a constraint (CHECK or ENUM-style column) restricting an 
+    appointment's status to only 'Scheduled', 'Completed', or 
+    'Cancelled'.
+
+STEP 9 — Insert Sample Data
+64. Insert at least 4 departments, 6 doctors (spread across 
+    departments), 8 patients, 12 appointments (mixing all three 
+    statuses), 6 medicines, 10 prescription line-items, and 8 bills.
+
+STEP 10 — Business Queries
+65. Retrieve all doctors along with their department name and 
+    number of appointments handled (JOIN + COUNT + GROUP BY).
+66. Retrieve all patients who have an appointment scheduled in the 
+    next 7 days, along with the doctor's name and department.
+67. Retrieve the top 3 most prescribed medicines overall (JOIN + 
+    COUNT + GROUP BY + ORDER BY + LIMIT).
+68. Retrieve total monthly revenue from bills (GROUP BY month 
+    extracted from a bill date).
+69. Retrieve all patients who had a 'Scheduled' appointment whose 
+    date has already passed but whose status was never updated to 
+    'Completed' or 'Cancelled' (a no-show/data-integrity check).
+70. Retrieve each doctor's total revenue generated (SUM of 
+    consultation fees across their completed appointments, JOIN + 
+    GROUP BY).
+71. Retrieve the full prescription details (medicine name, dosage, 
+    instructions) for a specific appointment_id.
+72. Retrieve all patients who have visited MORE THAN ONE department 
+    (JOIN across appointments/doctors/departments + GROUP BY + 
+    HAVING COUNT(DISTINCT dept_id) > 1).
+73. Retrieve the average consultation fee per department (JOIN + 
+    AVG + GROUP BY).
+74. Retrieve all medicines that have NEVER been prescribed (LEFT 
+    JOIN + IS NULL, or NOT EXISTS).
+
+STEP 11 — Views & Indexes
+75. Create a view "vw_doctor_schedule" showing doctor_name, 
+    dept_name, patient_name, appointment_date, and status, for the 
+    front-desk daily schedule screen.
+76. Create a view "vw_patient_prescription_history" showing 
+    patient_name, appointment_date, medicine_name, and dosage for 
+    every prescription ever issued.
+77. Create an index on (doctor_id, appointment_date) in 
+    "appointments" to speed up the daily schedule lookup.
+78. Create an index on patient phone number to speed up 
+    reception-desk patient search.
+
+STEP 12 — Procedures & Triggers for Business Rules
+79. Create a procedure "book_appointment" that accepts patient_id, 
+    doctor_id, and appointment_datetime, and checks (using IF/EXISTS) 
+    that the doctor is not already booked at that exact time before 
+    inserting the row, raising an error via SIGNAL otherwise.
+80. Create a procedure "complete_appointment" that accepts an 
+    appointment_id, updates its status to 'Completed', and 
+    automatically generates a corresponding row in "bills" using the 
+    doctor's consultation_fee.
+81. Create a BEFORE INSERT trigger on "appointments" that prevents 
+    scheduling an appointment in the past (appointment_datetime 
+    earlier than NOW()).
+82. Create an AFTER INSERT trigger on "prescriptions" that 
+    automatically adds the medicine's unit_price into the related 
+    bill's total amount (or a separate "bill_items" table).
+83. Create an AFTER UPDATE trigger on "appointments" that, whenever 
+    status changes to 'Cancelled', logs the cancellation (with a 
+    timestamp) into a "cancellation_log" table.
+
+
+==========================================================
+                    END OF PRACTICE SET
+==========================================================
